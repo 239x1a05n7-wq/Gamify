@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTERY | Skill-Based Career Growth</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Master your professional skills through an immersive learning system. Choose your domain, earn XP, and build career mastery.">
+    <meta name="keywords" content="gaming, career, 3D, tech, portfolio, future">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Grotesk:wght@300;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Import Map for ESM without Build Step -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/examples/jsm/postprocessing/EffectComposer": "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js",
+          "three/examples/jsm/postprocessing/RenderPass": "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/RenderPass.js",
+          "three/examples/jsm/postprocessing/UnrealBloomPass": "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js",
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+        }
+      }
+    </script>
+</head>
+
+<body>
+    <div id="loader" class="loader">
+        <div class="loader-bar"></div>
+    </div>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <div id="app">
+        <canvas id="world-canvas"></canvas>
+
+        <header class="header">
+            <div class="logo">MASTERY<span>NODE</span></div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Domains</a>
+                <a href="#" id="features-trigger" class="nav-link">Features</a>
+                <a href="#" class="nav-link">Projects</a>
+                <a href="#" class="nav-link">Leaderboard</a>
+            </nav>
+        </header>
+
+        <div class="ui-layer">
+            <div class="world-info">
+                <h1 id="world-title" class="world-title">BUILD MASTERY</h1>
+                <p id="world-description" class="world-description">Skills compound daily. Consistency builds mastery.
+                </p>
+
+                <div class="selection-indicator">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+
+                <button id="enter-btn" class="enter-btn">START LEARNING</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="scroll-hint">
+                <span>DRAG TO NAVIGATE</span>
+                <div class="mouse-icon"></div>
+            </div>
+        </footer>
+
+        <!-- Dashboard Layer -->
+        <div id="dashboard" class="dashboard hidden">
+            <header class="dash-header">
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">MASTERY LEVEL</span>
+                        <span id="lvl-display" class="stat-value">Architect</span>
+                    </div>
+                    <div class="stat-item xp-display">
+                        <span class="stat-label">TOTAL XP</span>
+                        <span id="xp-counter" class="stat-value">12,450</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">SKILLS ACQUIRED</span>
+                        <span id="skills-count" class="stat-value">0</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span id="current-rank">ARCHITECT</span>
+                        <span id="next-rank">ARCHITECT</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dash-content">
+                <div class="dash-section-header">
+                    <h2 class="dash-title">DOMAIN MODULES</h2>
+                    <div style="display: flex; gap: 1rem;">
+                        <button id="skill-map-trigger" class="quiz-btn">SKILL MAP</button>
+                        <button id="quiz-trigger" class="quiz-btn">ASSESSMENT QUIZ</button>
+                    </div>
+                </div>
+                <div class="mission-grid">
+                    <div class="mission-card" data-xp="500">
+                        <div class="mission-status">IN PROGRESS</div>
+                        <h3 class="mission-name">Core Fundamentals</h3>
+                        <p class="mission-desc">Master the syntax and patterns of modern software development.</p>
+                        <div class="footer-meta">
+                            <div class="mission-xp">+ 500 XP</div>
+                            <button class="complete-btn">COMPLETE</button>
+                        </div>
+                    </div>
+                    <div class="mission-card fade-in-delayed" data-xp="300">
+                        <div class="mission-status available">AVAILABLE</div>
+                        <h3 class="mission-name">System Architecture</h3>
+                        <p class="mission-desc">Design and implement scalable infrastructure for high-traffic apps.</p>
+                        <div class="footer-meta">
+                            <div class="mission-xp">+ 300 XP</div>
+                            <button class="complete-btn">COMPLETE</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <button id="exit-dash" class="exit-btn">← Back to Domains</button>
+        </div>
+
+        <!-- Quiz Overlay -->
+        <div id="quiz-overlay" class="quiz-overlay hidden">
+            <div class="quiz-modal">
+                <div id="quiz-content">
+                    <h2 id="quiz-title">Skill Assessment</h2>
+                    <div id="question-container">
+                        <!-- Questions injected here -->
+                    </div>
+                    <div class="quiz-footer">
+                        <button id="submit-quiz" class="complete-btn">SUBMIT ANSWERS</button>
+                        <button id="close-quiz" class="nav-link">← BACK</button>
+                    </div>
+                </div>
+                <div id="quiz-results" class="hidden">
+                    <h2 class="stat-value">Assessment Complete</h2>
+                    <p id="result-score" class="mission-xp"></p>
+                    <p id="result-xp"></p>
+                    <button id="finish-quiz" class="complete-btn" style="margin-top: 2rem;">CONTINUE</button>
+                </div>
+            </div>
+        </div>
+        <!-- Skill Map Overlay -->
+        <div id="skill-map-overlay" class="quiz-overlay hidden">
+            <div class="quiz-modal skill-map-modal">
+                <div class="dash-section-header">
+                    <h2 class="dash-title">REQUISITE SKILLS</h2>
+                    <button id="close-skill-map" class="nav-link">← BACK</button>
+                </div>
+                <div class="skill-map-container">
+                    <svg id="skill-map-svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                        <g id="skill-map-lines"></g>
+                        <g id="skill-map-nodes"></g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Learning Engine Section -->
+        <div id="features-overlay" class="quiz-overlay hidden">
+            <div class="features-container">
+                <div class="dash-section-header">
+                    <h2 class="world-title" style="font-size: 3rem;">AI LEARNING ENGINE</h2>
+                    <button id="close-features" class="nav-link">← BACK</button>
+                </div>
+                <div class="feature-cards">
+                    <div class="feature-card" id="f-voice">
+                        <div class="feature-icon">🎙</div>
+                        <h3>Voice Learning</h3>
+                        <p>Interact with your path using AI-powered Text-to-Speech and Speech-to-Text. Inclusive and
+                            efficient.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card" id="f-skill-map">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Skill Mapping</h3>
+                        <p>Visual intelligence for your progress. Intelligent node mapping based on your XP thresholds.
+                        </p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card" id="f-career">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Career Guidance</h3>
+                        <p>AI-driven roadmaps tailored to your chosen domain. Know exactly what to learn next.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Guidance Modal -->
+        <div id="career-overlay" class="quiz-overlay hidden">
+            <div class="quiz-modal">
+                <div class="dash-section-header">
+                    <h2 class="dash-title">CAREER ROADMAP</h2>
+                    <button id="close-career" class="nav-link">← BACK</button>
+                </div>
+                <div id="roadmap-content" class="roadmap-container">
+                    <!-- Roadmap items injected here -->
+                    <div class="loader-bar" id="roadmap-loader" style="margin: 2rem auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chatbot Modal -->
+        <div id="chatbot-overlay" class="quiz-overlay hidden">
+            <div class="quiz-modal chatbot-modal">
+                <div class="dash-section-header">
+                    <h2 class="dash-title">AI ASSISTANT</h2>
+                    <button id="close-chatbot" class="nav-link">← BACK</button>
+                </div>
+                <div class="chat-window" id="chat-window">
+                    <div class="chat-message ai">
+                        <p>Hello! I am your AI Career Assistant. How can I help you today? You can type or use the
+                            microphone to speak to me.</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask about careers, skills, or XP...">
+                    <button id="chat-mic-btn" class="mic-btn">🎤</button>
+                    <button id="chat-send-btn" class="complete-btn">SEND</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic -->
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

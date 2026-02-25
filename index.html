@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethereal Worlds | Selector</title>
+  <meta name="description" content="Explore and select your next immersive world in our premium 3D experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700&family=Space+Grotesk:wght@300;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-follower"></div>
+  <div id="loader" class="loader">
+    <div class="loader-bar"></div>
+  </div>
+  <div id="app">
+
+    <canvas id="world-canvas"></canvas>
+
+    <header class="header">
+      <div class="logo">LUXE<span>WORLDS</span></div>
+      <nav class="nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </header>
+
+    <main class="ui-layer">
+      <section class="world-info">
+        <h1 id="world-title" class="world-title">THE CORE</h1>
+        <p id="world-description" class="world-description">Experience the primal energy of a dying star, where gravity
+          bends light and time stands still.</p>
+        <div class="selection-indicator">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+        </div>
+        <button id="enter-btn" class="enter-btn">START JOURNEY</button>
+      </section>
+    </main>
+
+    </footer>
+
+    <!-- Dashboard View (Initially Hidden) -->
+    <div id="dashboard" class="dashboard hidden">
+      <header class="dash-header">
+        <div class="user-stats">
+          <div class="stat-item">
+            <span class="stat-label">EXPLORER LEVEL</span>
+            <span id="lvl-display" class="stat-value">LVL 42</span>
+          </div>
+          <div class="stat-item xp-display">
+            <span class="stat-label">TOTAL XP</span>
+            <span id="xp-counter" class="stat-value">12450</span>
+          </div>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-labels">
+            <span id="current-rank">CORE INITIATE</span>
+            <span id="next-rank">VOID MASTER</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <h2 class="dash-title">ACTIVE MISSIONS</h2>
+        <div class="mission-grid">
+          <div class="mission-card" data-xp="500">
+            <div class="mission-status">IN PROGRESS</div>
+            <h3 class="mission-name">Singularity Breach</h3>
+            <p class="mission-desc">Stabilize the collapsing event horizon in the Core sector.</p>
+            <div class="footer-meta">
+              <div class="mission-xp">+ 500 XP</div>
+              <button class="complete-btn">COMPLETE</button>
+            </div>
+          </div>
+          <div class="mission-card fade-in-delayed" data-xp="300">
+            <div class="mission-status available">AVAILABLE</div>
+            <h3 class="mission-name">Spectral Scavenge</h3>
+            <p class="mission-desc">Recover 50 crystalline shards from floating Zenith ruins.</p>
+            <div class="footer-meta">
+              <div class="mission-xp">+ 300 XP</div>
+              <button class="complete-btn">COMPLETE</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <button id="exit-dash" class="exit-btn">RETURN TO ORBIT</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
